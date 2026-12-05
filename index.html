@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu Negócio | Serviços</title>
+<style>
+:root{--bg:#F5F4F0;--card:#fff;--ink:#101B26;--mut:#5A6672;--line:#DEDBD3;--acc:#F2A900;--navy:#0F1C2A;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0C141C;--card:#15212D;--ink:#EEF1F4;--mut:#9AA7B3;--line:#25323F;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.6}
+.w{max-width:880px;margin:0 auto;padding:0 22px}
+header{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:72px 0 80px}
+header::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,169,0,.55),rgba(242,169,0,0) 68%)}
+header .w{position:relative}
+.pill{display:inline-block;font-size:.85rem;font-weight:600;color:var(--acc);border:1px solid rgba(242,169,0,.5);padding:5px 14px;border-radius:99px;margin-bottom:22px}
+h1{font-size:clamp(2.3rem,8vw,3.9rem);line-height:1.04;margin:0 0 16px;letter-spacing:-.035em;font-weight:800;max-width:14ch}
+.lead{color:#C4CED8;font-size:1.1rem;max-width:42ch;margin:0 0 30px}
+.btn{display:inline-block;background:var(--acc);color:#101B26;font-weight:700;padding:15px 24px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(242,169,0,.28)}
+.btn.g{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none;margin-left:8px}
+.trust{display:grid;gap:10px;margin:-34px auto 0;position:relative;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.trust div::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#101B26;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+section{padding:60px 0 0}
+h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;border-top:4px solid var(--acc)}
+.card b{display:block;font-size:1.1rem;margin-bottom:4px}
+.card span{color:var(--mut)}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ph{aspect-ratio:4/3;border-radius:16px;background:repeating-linear-gradient(135deg,var(--line) 0 12px,transparent 12px 24px),var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);font-size:.9rem;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.step{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--acc);font-weight:800;margin-bottom:10px}
+.step b{display:block}
+.step span{color:var(--mut)}
+.band{margin-top:60px;background:var(--navy);color:#fff;text-align:center;padding:52px 22px}
+.band h2{font-size:clamp(1.6rem,5vw,2.3rem);margin-bottom:18px}
+footer{padding:26px 0 96px;color:var(--mut);font-size:.9rem;text-align:center}
+.fab{position:fixed;right:16px;bottom:16px;background:#25D366;color:#06260F;font-weight:800;padding:14px 20px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<span class="pill" id="local"></span>
+<h1 id="nome"></h1>
+<p class="lead" id="slogan"></p>
+<a class="btn" id="cta">Pedir orçamento</a><a class="btn g" href="#servicos">Ver serviços</a>
+</div></header>
+
+<div class="w"><div class="trust">
+<div>Orçamento sem compromisso</div><div>Resposta rápida</div><div>Serviço com garantia</div>
+</div></div>
+
+<main class="w">
+<section id="servicos"><h2>Serviços</h2><p class="sub">O que fazemos por você.</p><div class="cards" id="servicos-l"></div></section>
+<section><h2>Trabalhos feitos</h2><p class="sub">Alguns resultados recentes.</p><div class="gal" id="fotos"></div></section>
+<section><h2>Como funciona</h2><p class="sub">Simples e sem burocracia.</p>
+<div class="steps">
+<div class="step"><b>Chame no WhatsApp</b><span>Conte o que precisa e mande fotos.</span></div>
+<div class="step"><b>Receba o orçamento</b><span>Valor e prazo claros, sem compromisso.</span></div>
+<div class="step"><b>Agende o serviço</b><span>Dia e horário combinados com você.</span></div>
+</div></section>
+</main>
+
+<div class="band"><h2>Pronto para começar?</h2><a class="btn" id="cta2">Falar no WhatsApp</a></div>
+<footer id="rodape"></footer>
+<a class="fab" id="fab">WhatsApp</a>
+
+<script>
+/* EDITE AQUI: nome, serviços, fotos e WhatsApp. O resto do site se ajusta sozinho. */
+var SITE={
+  nome:"Seu Negócio",
+  slogan:"Qualidade, pontualidade e preço justo. Peça seu orçamento pelo WhatsApp.",
+  cidade:"Osasco e região",
+  whatsapp:"",  /* só números com DDD, ex.: 11999999999. Vazio = o WhatsApp abre para escolher o contato */
+  servicos:[
+    ["Serviço principal","Escreva uma frase curta sobre o que você faz."],
+    ["Segundo serviço","Outra frase curta, de preferência com um benefício."],
+    ["Terceiro serviço","Mais um serviço que você oferece."]
+  ],
+  fotos:[]  /* endereços das fotos, ex.: ["foto1.jpg","foto2.jpg","foto3.jpg"] */
+};
+var n=String(SITE.whatsapp).replace(/\D/g,"");
+var url="https://wa.me/"+(n?"55"+n:"")+"?text="+encodeURIComponent("Olá! Vi seu site e quero pedir um orçamento.");
+["cta","cta2","fab"].forEach(function(id){var a=document.getElementById(id);a.href=url;a.target="_blank";a.rel="noopener"});
+document.title=SITE.nome+" | Serviços em "+SITE.cidade;
+document.getElementById("nome").textContent=SITE.nome;
+document.getElementById("slogan").textContent=SITE.slogan;
+document.getElementById("local").textContent="Atendimento em "+SITE.cidade;
+document.getElementById("rodape").textContent=SITE.nome+" · "+SITE.cidade;
+document.getElementById("servicos-l").innerHTML=SITE.servicos.map(function(s){return '<div class="card"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join("");
+var f=SITE.fotos.length?SITE.fotos:[null,null,null];
+document.getElementById("fotos").innerHTML=f.map(function(s){return '<div class="ph">'+(s?'<img src="'+s+'" alt="Trabalho feito">':'Foto do trabalho')+'</div>'}).join("");
+</script>
+</body>
+</html>
